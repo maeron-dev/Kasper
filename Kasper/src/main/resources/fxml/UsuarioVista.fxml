@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="ventanaUsuario" minHeight="586.0" minWidth="1024.0" prefHeight="586.0" prefWidth="1024.0" styleClass="fondoPrincipal" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.proyecto.fct.kasper.controladores.UsuarioControlador">
+    <children>
+
+        <!-- BOTONES VENTANA -->
+        <ImageView fx:id="imgCerrar" fitHeight="37.0" fitWidth="36.0" layoutX="988.0" onMouseClicked="#onMouseClicked_Cerrar" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../iconos/cerrar.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="imgMinimizar" fitHeight="37.0" fitWidth="36.0" layoutX="955.0" layoutY="4.0" onMouseClicked="#onMouseClicked_Minimizar" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../iconos/minimizar.png" />
+            </image>
+        </ImageView>
+
+        <!-- MENÚ LATERAL -->
+        <Pane prefHeight="586.0" prefWidth="200.0" styleClass="menu-fondo">
+            <children>
+
+                <!-- Foto de perfil lateral -->
+                <Pane layoutX="55.0" layoutY="20.0" prefHeight="90.0" prefWidth="90.0" styleClass="foto-perfil-marco">
+                    <children>
+                        <ImageView fx:id="imgPerfilLateral" fitHeight="90.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="false" />
+                    </children>
+                </Pane>
+
+                <!-- Nombre usuario -->
+                <Label fx:id="lbNombreUsuarioLateral" layoutX="10.0" layoutY="120.0" prefWidth="180.0" styleClass="nombre-lateral" />
+
+                <!-- Separador -->
+                <Pane layoutX="15.0" layoutY="165.0" prefHeight="1.0" prefWidth="170.0" styleClass="separador-lateral" />
+
+                <!-- Navegación -->
+                <Pane layoutY="184.0" onMouseClicked="#onMouseClicked_paneExplorar" prefHeight="51.0" prefWidth="200.0" styleClass="menu">
+                    <children>
+                        <Text layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="EXPLORAR" textAlignment="CENTER" wrappingWidth="200.0" />
+                    </children>
+                </Pane>
+
+                <Pane layoutY="265.0" onMouseClicked="#onMouseClicked_paneFavoritos" prefHeight="51.0" prefWidth="200.0" styleClass="menu">
+                    <children>
+                        <Text layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="FAVORITOS" textAlignment="CENTER" wrappingWidth="200.0" />
+                    </children>
+                </Pane>
+
+                <Pane layoutY="347.0" onMouseClicked="#onMouseClicked_paneAjustes" prefHeight="51.0" prefWidth="200.0" styleClass="menu">
+                    <children>
+                        <Text layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="AJUSTES" textAlignment="CENTER" wrappingWidth="200.0" />
+                    </children>
+                </Pane>
+
+            </children>
+        </Pane>
+
+        <!-- FILTROS (buscador y género) -->
+        <TextField fx:id="tfBuscador" layoutX="209.0" layoutY="82.0" onKeyReleased="#onKeyReleased_tfBuscador" prefHeight="25.0" prefWidth="460.0" promptText="Buscar canción o artista..." />
+        <ComboBox fx:id="cbGenero" layoutX="680.0" layoutY="82.0" onAction="#onAction_cbGenero" prefWidth="180.0" promptText="Género" />
+
+        <!-- TABS PRINCIPAL -->
+        <TabPane fx:id="tbpGeneral" layoutX="209.0" layoutY="115.0" prefHeight="348.0" prefWidth="800.0" tabClosingPolicy="UNAVAILABLE" tabMaxHeight="5.0" tabMaxWidth="5.0">
+            <tabs>
+
+                <!-- TAB EXPLORAR -->
+                <Tab text="Explorar">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="421.0" prefWidth="800.0" styleClass="fondo-tab">
+                            <children>
+                                <TableView fx:id="tbvExplorar" layoutY="-1.0" prefHeight="342.0" prefWidth="800.0">
+                                    <columns>
+                                        <TableColumn fx:id="tbcIdCancion" editable="false" prefWidth="75.0" text="ID" />
+                                        <TableColumn fx:id="tbcNombreCancion" editable="false" prefWidth="75.0" text="NOMBRE" />
+                                        <TableColumn fx:id="tbcArtistaCancion" editable="false" prefWidth="75.0" text="ARTISTA" />
+                                        <TableColumn fx:id="tbcGeneroCancion" editable="false" prefWidth="75.0" text="GÉNERO" />
+                                        <TableColumn fx:id="tbcFavoritos" editable="false" prefWidth="75.0" text="FAVORITOS" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+
+                <!-- TAB FAVORITOS -->
+                <Tab text="Favoritos">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="421.0" prefWidth="800.0" styleClass="fondo-tab">
+                            <children>
+                                <TableView fx:id="tbvFavoritos" layoutY="-1.0" prefHeight="342.0" prefWidth="800.0">
+                                    <columns>
+                                        <TableColumn fx:id="tbcIdCancionFavoritos" editable="false" prefWidth="75.0" text="ID" />
+                                        <TableColumn fx:id="tbcNombreCancionFavoritos" editable="false" prefWidth="75.0" text="NOMBRE" />
+                                        <TableColumn fx:id="tbcArtistaCancionFavoritos" editable="false" prefWidth="75.0" text="ARTISTA" />
+                                        <TableColumn fx:id="tbcGeneroCancionFavoritos" editable="false" prefWidth="75.0" text="GÉNERO" />
+                                        <TableColumn fx:id="tbcEliminarFavoritos" editable="false" prefWidth="75.0" text="FAVORITOS" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+
+                <!-- TAB AJUSTES -->
+                <Tab text="Ajustes">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="348.0" prefWidth="800.0" styleClass="fondo-tab">
+                            <children>
+
+                                <!-- SECCIÓN: PERFIL -->
+                                <Label layoutX="200.0" layoutY="14.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Perfil" />
+                                <Pane layoutX="194.0" layoutY="40.0" prefHeight="100.0" prefWidth="100.0" styleClass="foto-perfil-marco">
+                                    <children>
+                                        <ImageView fx:id="imgPerfil" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="false" />
+                                    </children>
+                                </Pane>
+                                <Button layoutX="310.0" layoutY="65.0" onMouseClicked="#onMouseClicked_CambiarFoto" text="Cambiar foto" />
+
+                                <!-- SEPARADOR -->
+                                <Pane layoutX="180.0" layoutY="158.0" prefHeight="1.0" prefWidth="540.0" styleClass="separador-lateral" />
+
+                                <!-- SECCIÓN: APARIENCIA -->
+                                <Label layoutX="200.0" layoutY="172.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Apariencia" />
+                                <CheckBox fx:id="cbModoOscuro" layoutX="200.0" layoutY="202.0" onAction="#onAction_cbModoOscuro" text="Modo oscuro" />
+
+                                <!-- SEPARADOR -->
+                                <Pane layoutX="180.0" layoutY="242.0" prefHeight="1.0" prefWidth="540.0" styleClass="separador-lateral" />
+
+                                <!-- SECCIÓN: SESIÓN -->
+                                <Label layoutX="200.0" layoutY="256.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Sesión" />
+                                <Button layoutX="200.0" layoutY="282.0" onMouseClicked="#onMouseClicked_CerrarSesion" style="-fx-background-color: #e53935;" text="Cerrar sesión" />
+
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+
+        <!-- BARRA INFERIOR DE REPRODUCCIÓN -->
+        <Pane layoutX="200.0" layoutY="462.0" prefHeight="124.0" prefWidth="824.0" styleClass="barra-reproduccion">
+            <children>
+
+                <!-- Portada del álbum -->
+                <ImageView fx:id="imgPortada" fitHeight="124.0" fitWidth="124.0" pickOnBounds="true" preserveRatio="true" />
+
+                <!-- Controles de reproducción -->
+                <ImageView fx:id="imgAtras" fitHeight="25.0" fitWidth="24.0" layoutX="229.0" layoutY="38.0" onMouseClicked="#onMouseClicked_imgAtras" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../botones/atras.png" />
+                    </image>
+                </ImageView>
+                <ImageView fx:id="imgPlayPause" fitHeight="25.0" fitWidth="36.0" layoutX="281.0" layoutY="38.0" onMouseClicked="#onMouseClicked_imgPlayPause" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../botones/reproducir.png" />
+                    </image>
+                </ImageView>
+                <ImageView fx:id="imgSiguiente" fitHeight="24.0" fitWidth="25.0" layoutX="327.0" layoutY="38.0" onMouseClicked="#onMouseClicked_imgSiguiente" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../botones/siguiente.png" />
+                    </image>
+                </ImageView>
+
+                <!-- VOLUMEN -->
+                <Label fx:id="lbVolumen" layoutX="420.0" layoutY="43.0" text="🔊" />
+                <Slider fx:id="sldVolumen" layoutX="445.0" layoutY="48.0" prefHeight="14.0" prefWidth="100.0" />
+
+                <!-- PROGRESO Y TIEMPO -->
+                <Slider fx:id="sldProgreso" layoutX="560.0" layoutY="48.0" prefHeight="14.0" prefWidth="180.0" />
+                <Label fx:id="lbTiempo" layoutX="750.0" layoutY="46.0" prefHeight="17.0" prefWidth="45.0" textAlignment="RIGHT" />
+
+            </children>
+        </Pane>
+
+    </children>
+</AnchorPane>

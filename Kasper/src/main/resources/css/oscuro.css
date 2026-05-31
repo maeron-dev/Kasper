@@ -1,0 +1,331 @@
+/* FONDO PRINCIPAL */
+.fondoPrincipal {
+    -fx-background-color: #0E0F12;
+}
+
+/* MENÚ LATERAL */
+.menu-fondo {
+    -fx-background-color: #181A1F;
+    -fx-border-color: #262932;
+    -fx-border-width: 0 1 0 0;
+}
+
+/* FOTO PERFIL */
+.foto-perfil-marco {
+    -fx-background-color: #262932;
+    -fx-background-radius: 50%;
+    -fx-border-color: #2F9BFF;
+    -fx-border-radius: 50%;
+    -fx-border-width: 4px;
+}
+
+/* NOMBRE USUARIO LATERAL */
+.nombre-lateral {
+    -fx-text-fill: #E6E8EC;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER;
+    -fx-font-weight: bold;
+}
+
+/* SEPARADOR */
+.separador-lateral {
+    -fx-background-color: #b0b3ba;
+}
+
+/* MENÚ BOTONES */
+.menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.menu:hover {
+    -fx-background-color: #262932;
+}
+
+.menu Text {
+    -fx-fill: #8A8F9A;
+    -fx-font-family: "Arial Black";
+    -fx-font-size: 19px;
+}
+
+.menu:hover Text {
+    -fx-fill: #E6E8EC;
+    -fx-font-family: "Arial Black";
+    -fx-font-size: 19px;
+}
+
+/* FONDO TABS */
+
+.fondo-tab {
+    -fx-background-color: #0E0F12;
+}
+
+/* TABLA */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #262932;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-cell {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0 5 0 5;
+}
+
+
+.table-view .column-header-background {
+    -fx-background-color: #262932;
+    -fx-background-radius: 7px 7px 0 0;
+}
+
+.table-view .column-header,
+.table-view .column-header .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #E6E8EC;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER;
+}
+
+.table-row-cell {
+    -fx-background-color: #181A1F;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #181A1F;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #262932;
+}
+
+.table-row-cell:selected,
+.table-row-cell:selected:hover,
+.table-row-cell:selected:odd {
+    -fx-background-color: #2F9BFF;
+}
+
+.table-row-cell:selected .check-box:selected .box,
+.table-row-cell:selected:odd .check-box:selected .box,
+.table-row-cell:selected:hover .check-box:selected .box {
+    -fx-background-color: #ffffff;
+}
+
+.table-row-cell:selected .check-box:selected .mark,
+.table-row-cell:selected:odd .check-box:selected .mark,
+.table-row-cell:selected:hover .check-box:selected .mark {
+    -fx-background-color: #2F9BFF;
+}
+
+.table-row-cell:selected .text,
+.table-row-cell:selected:hover .text,
+.table-row-cell:selected:odd .text {
+    -fx-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-row-cell .text {
+    -fx-fill: #E6E8EC;
+}
+
+/* BUSCADOR Y COMBOBOX */
+.text-field {
+    -fx-background-color: #262932;
+    -fx-border-color: #3a3f4b;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #E6E8EC;
+    -fx-prompt-text-fill: #8A8F9A;
+    -fx-padding: 4 10 4 10;
+}
+
+.text-field:focused {
+    -fx-border-color: #2F9BFF;
+}
+
+/* PASSWORD */
+.password-field {
+    -fx-skin: "com.proyecto.fct.kasper.utilidades.SkinContrasenaUtilidad";
+}
+
+.combo-box {
+    -fx-background-color: #262932;
+    -fx-border-color: #3a3f4b;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #262932;
+    -fx-text-fill: #E6E8EC;
+    -fx-padding: 6 10 6 10;
+}
+
+.combo-box .list-cell:filled:hover {
+    -fx-background-color: #3a3f4b;
+    -fx-text-fill: #E6E8EC;
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: #8A8F9A;
+    -fx-padding: 4 6 4 6;
+}
+
+/* BARRA REPRODUCCIÓN */
+.barra-reproduccion {
+    -fx-background-color: #181A1F;
+    -fx-border-color: #262932;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* SLIDER */
+.slider .track {
+    -fx-background-color: #262932;
+    -fx-background-radius: 7px;
+}
+
+.slider .thumb {
+    -fx-background-color: #2F9BFF;
+    -fx-background-radius: 50%;
+    -fx-padding: 7px;
+}
+
+/* TEXTO GENERAL (Text nodes como labels de formularios) */
+.text {
+    -fx-fill: #E6E8EC;
+}
+
+/* PANTALLA DE SESIÓN/REGISTRO */
+.titulo-login {
+    -fx-fill: #E6E8EC;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.link-login {
+    -fx-fill: #2F9BFF;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.link-login:hover {
+    -fx-fill: #57b0ff;
+    -fx-underline: true;
+}
+
+.campo-login {
+    -fx-background-color: #262932;
+    -fx-border-color: #3a3f4b;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #E6E8EC;
+    -fx-prompt-text-fill: #8A8F9A;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 14px;
+}
+
+.campo-login:focused {
+    -fx-border-color: #2F9BFF;
+}
+
+/* LABELS GENERALES */
+.label {
+    -fx-text-fill: #E6E8EC;
+}
+
+/* BOTONES */
+.button {
+    -fx-background-color: #2F9BFF;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.button:hover {
+    -fx-background-color: #57b0ff;
+}
+
+/* CHECKBOX */
+.check-box .box {
+    -fx-background-color: #262932;
+    -fx-border-color: #3a3f4b;
+    -fx-border-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #2F9BFF;
+    -fx-border-color: transparent;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+.check-box .label {
+    -fx-text-fill: #E6E8EC;
+}
+
+/* Ocultar completamente la cabecera del TabPane */
+.tab-pane > .tab-header-area {
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+
+.tab-pane > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ALERTAS (Alert dialogs) */
+.dialog-pane {
+    -fx-background-color: #181A1F;
+    -fx-border-color: #262932;
+    -fx-border-width: 1px;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: #E6E8EC;
+    -fx-font-size: 13px;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: #262932;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: #E6E8EC;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .button-bar > .container > .button {
+    -fx-background-color: #2F9BFF;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane > .button-bar > .container > .button:hover {
+    -fx-background-color: #57b0ff;
+}

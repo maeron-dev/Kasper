@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="ventanaAdministrador" minHeight="586.0" minWidth="1024.0" prefHeight="586.0" prefWidth="1024.0" styleClass="fondoPrincipal" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.proyecto.fct.kasper.controladores.AdministradorControlador">
+    <children>
+        <ImageView fx:id="imgCerrar" fitHeight="37.0" fitWidth="36.0" layoutX="988.0" onMouseClicked="#onMouseClicked_Cerrar" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../iconos/cerrar.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="imgMinimizar" fitHeight="37.0" fitWidth="36.0" layoutX="955.0" layoutY="4.0" onMouseClicked="#onMouseClicked_Minimizar" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../iconos/minimizar.png" />
+            </image>
+        </ImageView>
+        <Pane prefHeight="586.0" prefWidth="200.0" styleClass="menu-fondo">
+            <children>
+                <!-- Foto de perfil y nombre de usuario -->
+                <Pane layoutX="55.0" layoutY="20.0" prefHeight="90.0" prefWidth="90.0" styleClass="foto-perfil-marco">
+                    <children>
+                        <ImageView fx:id="imgPerfilLateral" fitHeight="90.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="false" />
+                    </children>
+                </Pane>
+                <Label fx:id="lbNombreUsuarioLateral" layoutX="10.0" layoutY="120.0" prefWidth="180.0" styleClass="nombre-lateral" />
+                <Pane layoutX="15.0" layoutY="165.0" prefHeight="1.0" prefWidth="170.0" styleClass="separador-lateral" />
+
+                <!-- Navegación -->
+                <Pane layoutY="184.0" onMouseClicked="#onMouseClicked_paneUsuarios" prefHeight="51.0" prefWidth="200.0" styleClass="menu">
+                    <children>
+                        <Text layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="USUARIOS" textAlignment="CENTER" wrappingWidth="200.0" />
+                    </children>
+                </Pane>
+                <Pane layoutY="265.0" onMouseClicked="#onMouseClicked_paneCanciones" prefHeight="51.0" prefWidth="200.0" styleClass="menu">
+                    <children>
+                        <Text layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CANCIONES" textAlignment="CENTER" wrappingWidth="200.0" />
+                    </children>
+                </Pane>
+                <Pane layoutY="338.0" onMouseClicked="#onMouseClicked_paneAjustes" prefHeight="51.0" prefWidth="200.0" styleClass="menu">
+                    <children>
+                        <Text layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="AJUSTES" textAlignment="CENTER" wrappingWidth="200.0" />
+                    </children>
+                </Pane>
+            </children>
+        </Pane>
+        <TabPane fx:id="tbpGeneral" layoutX="209.0" layoutY="48.0" prefHeight="533.0" prefWidth="800.0" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Untitled Tab 1">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" styleClass="fondo-tab">
+                            <children>
+                                <TableView fx:id="tbvUsuarios" layoutY="-1.0" prefHeight="407.0" prefWidth="800.0">
+                                    <columns>
+                                        <TableColumn fx:id="tbcIdUsuario" editable="false" prefWidth="75.0" text="ID" />
+                                        <TableColumn fx:id="tbcNombreUsuario" editable="false" prefWidth="75.0" text="Nombre" />
+                                        <TableColumn fx:id="tbcContrasenaUsuario" editable="false" prefWidth="75.0" text="Contraseña" />
+                                        <TableColumn fx:id="tbcTipoUsuario" editable="false" prefWidth="75.0" text="Tipo" />
+                                    </columns>
+                                </TableView>
+                        <Button layoutX="213.0" layoutY="439.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_Anadir" prefHeight="25.0" prefWidth="127.0" text="Añadir" />
+                        <Button layoutX="350.0" layoutY="439.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_EditarUsuario" prefHeight="25.0" prefWidth="127.0" text="Editar" />
+                        <Button layoutX="490.0" layoutY="439.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_EliminarUsuario" prefHeight="25.0" prefWidth="130.0" text="Eliminar" />
+
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Untitled Tab 2">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" styleClass="fondo-tab">
+                            <children>
+                                <TableView fx:id="tbvCanciones" layoutY="1.0" prefHeight="407.0" prefWidth="800.0">
+                                    <columns>
+                                        <TableColumn fx:id="tbcIdCancion" prefWidth="75.0" text="ID" />
+                                        <TableColumn fx:id="tbcNombreCancion" prefWidth="75.0" text="Nombre" />
+                                        <TableColumn fx:id="tbcArtistaCancion" prefWidth="75.0" text="Artista" />
+                              <TableColumn fx:id="tbcGeneroCancion" prefWidth="75.0" text="Género" />
+                              <TableColumn fx:id="tbcRutaCancion" prefWidth="75.0" text="Ruta Canción" />
+                              <TableColumn fx:id="tbcRutaImagen" prefWidth="75.0" text="RutaImagen" />
+                                    </columns>
+                                </TableView>
+                        <Button layoutX="198.0" layoutY="437.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_AnadirCancion" prefHeight="25.0" prefWidth="127.0" text="Añadir" textAlignment="CENTER" />
+                        <Button layoutX="484.0" layoutY="437.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_EliminarCancion" prefHeight="25.0" prefWidth="130.0" text="Eliminar" />
+                        <Button layoutX="347.0" layoutY="437.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_EditarCancion" prefHeight="25.0" prefWidth="127.0" text="Editar" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Untitled Tab 3">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" styleClass="fondo-tab">
+                            <children>
+                                <!-- Fila 1: Nombre, Artista, Género -->
+                                <Label layoutX="100.0" layoutY="135.0" text="Nombre:" />
+                                <TextField fx:id="txfNombreCancion" layoutX="100.0" layoutY="160.0" prefWidth="180.0" />
+
+                                <Label layoutX="310.0" layoutY="135.0" text="Artista:" />
+                                <TextField fx:id="txfArtistaCancion" layoutX="310.0" layoutY="160.0" prefWidth="180.0" />
+
+                                <Label layoutX="520.0" layoutY="135.0" text="Género:" />
+                                <ComboBox fx:id="cmbGeneroCancion" layoutX="520.0" layoutY="160.0" prefWidth="180.0" />
+
+                                <!-- Fila 2: Ruta Canción, Ruta Imagen, Agregar -->
+                                <Label layoutX="100.0" layoutY="215.0" text="Ruta Canción:" />
+                                <TextField fx:id="txfRutaCancion" editable="false" layoutX="100.0" layoutY="240.0" onMouseClicked="#onMouseClicked_RutaCancion" prefWidth="180.0" />
+
+                                <Label layoutX="310.0" layoutY="215.0" text="Ruta Imagen:" />
+                                <TextField fx:id="txfRutaImagen" editable="false" layoutX="310.0" layoutY="240.0" onMouseClicked="#onMouseClicked_RutaImagen" prefWidth="180.0" />
+
+                                <Button layoutX="520.0" layoutY="240.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_AgregarCancion" prefHeight="25.0" prefWidth="180.0" text="Agregar" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+            <Tab text="Untitled Tab 4">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" styleClass="fondo-tab">
+                    <children>
+                        <Label layoutX="275.0" layoutY="137.0" text="Nombre:" />
+                        <TextField fx:id="txfNombre" layoutX="275.0" layoutY="163.0" prefWidth="250.0" />
+
+                        <Label layoutX="275.0" layoutY="207.0" text="Contraseña:" />
+                        <TextField fx:id="txfContrasena" layoutX="275.0" layoutY="233.0" prefWidth="250.0" />
+
+                        <Label layoutX="275.0" layoutY="277.0" text="Tipo:" />
+                        <ComboBox fx:id="cmbTipo" layoutX="275.0" layoutY="303.0" prefWidth="250.0" />
+
+                        <Button layoutX="275.0" layoutY="368.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_AgregarUsuario" prefHeight="25.0" prefWidth="250.0" text="Agregar" />
+                    </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+            <Tab text="Untitled Tab 5">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" styleClass="fondo-tab">
+                    <children>
+                        <Label layoutX="275.0" layoutY="137.0" text="Nombre:" />
+                        <TextField fx:id="txfNombreActualizar" layoutX="275.0" layoutY="163.0" prefWidth="250.0" />
+
+                        <Label layoutX="275.0" layoutY="207.0" text="Contraseña:" />
+                        <TextField fx:id="txfContrasenaActualizar" layoutX="275.0" layoutY="233.0" prefWidth="250.0" />
+
+                        <Label layoutX="275.0" layoutY="277.0" text="Tipo:" />
+                        <ComboBox fx:id="cmbTipoActualizar" layoutX="275.0" layoutY="303.0" prefWidth="250.0" />
+
+                        <Button layoutX="275.0" layoutY="368.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_ActualizarUsuario" prefHeight="25.0" prefWidth="250.0" text="Actualizar" />
+                    </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+            <Tab text="Untitled Tab 6">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" styleClass="fondo-tab">
+                    <children>
+                        <!-- Fila 1: Nombre, Artista, Género -->
+                        <Label layoutX="100.0" layoutY="135.0" text="Nombre:" />
+                        <TextField fx:id="txfNombreCancionActualizar" layoutX="100.0" layoutY="160.0" prefWidth="180.0" />
+
+                        <Label layoutX="310.0" layoutY="135.0" text="Artista:" />
+                        <TextField fx:id="txfArtistaCancionActualizar" layoutX="310.0" layoutY="160.0" prefWidth="180.0" />
+
+                        <Label layoutX="520.0" layoutY="135.0" text="Género:" />
+                        <ComboBox fx:id="cmbGeneroCancionActualizar" layoutX="520.0" layoutY="160.0" prefWidth="180.0" />
+
+                        <!-- Fila 2: Ruta Imagen, Actualizar -->
+                        <Label layoutX="100.0" layoutY="215.0" text="Ruta Imagen:" />
+                        <TextField fx:id="txfRutaImagenActualizar" editable="false" layoutX="100.0" layoutY="240.0" onMouseClicked="#onMouseClicked_RutaImagenActualizar" prefWidth="390.0" />
+
+                        <Button layoutX="520.0" layoutY="240.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_ActualizarCancion" prefHeight="25.0" prefWidth="180.0" text="Actualizar" />
+                    </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+             <Tab text="Ajustes">
+               <content>
+                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="348.0" prefWidth="800.0" styleClass="fondo-tab">
+                      <children>
+
+                         <!-- SECCIÓN: PERFIL -->
+                         <Label layoutX="200.0" layoutY="14.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Perfil" />
+                         <Pane layoutX="194.0" layoutY="40.0" prefHeight="100.0" prefWidth="100.0" styleClass="foto-perfil-marco">
+                            <children>
+                               <ImageView fx:id="imgPerfil" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="false" />
+                            </children>
+                         </Pane>
+                         <Button layoutX="310.0" layoutY="65.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_CambiarFoto" text="Cambiar foto" />
+
+                         <!-- SEPARADOR -->
+                         <Pane layoutX="180.0" layoutY="158.0" prefHeight="1.0" prefWidth="540.0" styleClass="separador-lateral" />
+
+                         <!-- SECCIÓN: APARIENCIA -->
+                         <Label layoutX="200.0" layoutY="172.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Apariencia" />
+                         <CheckBox fx:id="cbModoOscuro" layoutX="200.0" layoutY="202.0" mnemonicParsing="false" onAction="#onAction_cbModoOscuro" text="Modo oscuro" />
+
+                         <!-- SEPARADOR -->
+                         <Pane layoutX="180.0" layoutY="242.0" prefHeight="1.0" prefWidth="540.0" styleClass="separador-lateral" />
+
+                         <!-- SECCIÓN: SESIÓN -->
+                         <Label layoutX="200.0" layoutY="256.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Sesión" />
+                         <Button layoutX="200.0" layoutY="282.0" mnemonicParsing="false" onMouseClicked="#onMouseClicked_CerrarSesion" style="-fx-background-color: #e53935;" text="Cerrar sesión" />
+
+                      </children>
+                   </AnchorPane>
+               </content>
+             </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</AnchorPane>
